@@ -520,7 +520,7 @@ C 0x85B5 la linea del mapa arriba de la pantalla
 C 0x85B9 54 caracteres por linea
 C 0x85BB multiplica H por E
 C 0x85BE la columna del mapa a la izquierda de la pantalla
-C 0x85C5 el mapa, 72 por 78
+C 0x85C5 el mapa, 54 por 108
 C 0x85CC dieciseis lineas
 L 0x85CE sube_una_linea
 C 0x85CF de 24 caracteres
@@ -815,7 +815,7 @@ L 0x8A72 espera_larga espera B veces 65.536 pasos
 L 0x8A75 espera_larga_2
 C 0x8A75 solo cuenta
 L 0x8A7D borra_el_mapa borra el mapa
-C 0x8A7D el mapa, 72 por 78
+C 0x8A7D el mapa, 54 por 108
 C 0x8A80 el mapa, 54 por 108 caracteres
 C 0x8A87 el mapa, 54 por 108 caracteres
 C 0x8A8A 5833 bytes
@@ -875,7 +875,7 @@ C 0x8D13 dieciseis vueltas de explosion
 C 0x8D15 la bomba: FFh, cayendo; otra cosa, la explosion
 C 0x8D18 la columna de la bomba
 C 0x8D1C la linea de la bomba
-C 0x8D20 el mapa, 72 por 78
+C 0x8D20 el mapa, 54 por 108
 C 0x8D23 54 caracteres por linea
 L 0x8D26 estalla_la_bomba_2
 C 0x8D2B un helipuerto son cuatro caracteres
@@ -1025,7 +1025,7 @@ L 0x8F6E monta_el_mapa monta el mapa entero con bloques de seis por seis
 C 0x8F6E que mapa es; siempre el 0
 C 0x8F72 162 bytes por mapa: esta preparado para mas de uno
 C 0x8F74 multiplica H por E
-C 0x8F7E el mapa, 72 por 78
+C 0x8F7E el mapa, 54 por 108
 C 0x8F81 18 filas
 L 0x8F83 monta_una_fila
 C 0x8F84 de 9 bloques
@@ -1498,7 +1498,7 @@ C 0x99EA las bombas
 L 0x99F0 que_hay_en_el_mapa el caracter del mapa en la linea D, columna E
 C 0x99F2 54 por linea
 C 0x99F4 multiplica H por E
-C 0x99F8 el mapa, 72 por 78
+C 0x99F8 el mapa, 54 por 108
 C 0x9A00 el mapa, 54 por 108 caracteres
 L 0x9A02 que_altura_tiene 0, llano; 1, bosque; 2, ladera del volcan; 3, su cima
 C 0x9A02 terreno alto

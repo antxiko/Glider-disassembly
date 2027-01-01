@@ -805,7 +805,7 @@ sube_el_mapa:		; copia a la pantalla el trozo de mapa que toca
 	ld c,a			;85c1
 	ld b,000h		;85c2
 	add hl,bc			;85c4
-	ld de,0c000h		;85c5   ; el mapa, 72 por 78
+	ld de,0c000h		;85c5   ; el mapa, 54 por 108
 	add hl,de			;85c8
 	ld de,03800h		;85c9
 	ld b,010h		;85cc   ; dieciseis lineas
@@ -1474,7 +1474,7 @@ espera_larga_2:
 	djnz espera_larga		;8a7a
 	ret			;8a7c
 borra_el_mapa:		; borra el mapa
-	ld hl,0c000h		;8a7d   ; el mapa, 72 por 78
+	ld hl,0c000h		;8a7d   ; el mapa, 54 por 108
 	ld de,0c001h		;8a80   ; el mapa, 54 por 108 caracteres
 	ld bc,016c9h		;8a83
 	xor a			;8a86
@@ -1697,7 +1697,7 @@ estalla_la_bomba:
 	ld c,a			;8d1b
 	ld a,(0e04ch)		;8d1c   ; la linea de la bomba
 	ld b,a			;8d1f
-	ld hl,0c000h		;8d20   ; el mapa, 72 por 78
+	ld hl,0c000h		;8d20   ; el mapa, 54 por 108
 	ld de,00036h		;8d23   ; 54 caracteres por linea
 estalla_la_bomba_2:
 	add hl,de			;8d26
@@ -2072,7 +2072,7 @@ monta_el_mapa:		; monta el mapa entero con bloques de seis por seis
 	add hl,de			;8f7a
 	push hl			;8f7b
 	pop ix		;8f7c
-	ld de,0c000h		;8f7e   ; el mapa, 72 por 78
+	ld de,0c000h		;8f7e   ; el mapa, 54 por 108
 	ld b,012h		;8f81   ; 18 filas
 monta_una_fila:
 	push bc			;8f83
@@ -3277,7 +3277,7 @@ que_hay_en_el_mapa:		; el caracter del mapa en la linea D, columna E
 	ld e,036h		;99f2   ; 54 por linea
 	call multiplica		;99f4   ; multiplica H por E
 	ex de,hl			;99f7
-	ld hl,0c000h		;99f8   ; el mapa, 72 por 78
+	ld hl,0c000h		;99f8   ; el mapa, 54 por 108
 	add hl,de			;99fb
 	pop de			;99fc
 	ld d,000h		;99fd
