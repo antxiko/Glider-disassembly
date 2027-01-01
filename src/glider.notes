@@ -1,0 +1,1645 @@
+# Notas de Glider. L nombre, C comentario, B cabecera, D datos, F anchura
+D 0x8000 0x8010 cabecera "AB" y la direccion de INIT, 8010h
+D 0x85FF 0x8600 vuelta_de_mas_1 Un RET al que no llega nadie
+D 0x86C5 0x86CB cifras_del_letrero Del 0 al 5, en negro sobre gris
+D 0x86CB 0x86DF letras_de_las_pruebas Cuatro letreros de cinco: C-POINT, AIRPORT, POINT y nada
+D 0x8701 0x8709 registros_del_vdp Los ocho registros del VDP, de R0 a R7: SCREEN 2 con sprites de 16 por 16
+D 0x8AAD 0x8AB2 letras_score SCORE
+D 0x8AB2 0x8AB6 letras_abcd A, B, C y D
+D 0x8AB6 0x8ABB letras_round ROUND
+D 0x8ABB 0x8ADF titulo GLIDER en puntos: nueve filas de 32
+D 0x8ADF 0x8AEA letras_game_start GAME START
+D 0x8AEA 0x8AF5 letras_point_check POINT CHECK
+D 0x8AF5 0x8B00 letras_landing LANDING
+D 0x8B00 0x8B0B letras_shooting SHOOTING
+D 0x8B0B 0x8B16 letras_flying_time FLYING TIME
+D 0x8B16 0x8B56 panel_1 El panel, 8 por 8 caracteres: luces y brujula
+D 0x8B56 0x8B96 panel_2 El variometro
+D 0x8B96 0x8BD6 panel_3 El reloj, el combustible y el letrero
+D 0x8BD6 0x8C16 panel_4 La rejilla de la altitud
+D 0x8C16 0x8C56 mapa_pequeno_1 El contorno de la isla grande
+D 0x8C56 0x8C96 mapa_pequeno_2 Y el de las otras dos
+D 0x8D90 0x8D9E sonido_motor Catorce registros del PSG, del 0 al 13
+D 0x8DF5 0x8DFC sonido_giro El mezclador y los registros del 8 al 13
+D 0x8E68 0x8E74 letras_out_of_range OUT OF RANGE
+D 0x8F4A 0x8F4B vuelta_de_mas_2 Un RET al que no llega nadie
+D 0x9151 0x91B1 sprites_pequenos Doce de 8 por 8: la flecha, los puntos del mapa y la bomba
+D 0x91B1 0x93B1 sprites_del_avion Dieciseis de 32 bytes: ocho direcciones en dos tamanos
+D 0x9477 0x947C letras_fuel FUEL
+D 0x947C 0x9481 letras_danger DANGER
+D 0x9481 0x9486 letras_en_blanco Cinco espacios
+D 0x9486 0x94CE flechas_del_viento Ocho, de 3 por 3 caracteres
+D 0x94CE 0x950A aguja_1 Cinco posturas de la aguja, de 3 por 4
+D 0x950A 0x9546 aguja_2 Las mismas, con el otro dibujo
+D 0x982C 0x9844 notas Las doce notas de la octava mas grave, en palabras
+D 0x98C1 0x98CF ruido_en_calma Catorce registros, del 13 al 0: el planeo
+D 0x98CF 0x98DD ruido_repostar Cargando combustible
+D 0x98DD 0x98EB ruido_choque El golpe
+D 0x98EB 0x98F9 ruido_aterrizar Las ruedas
+D 0x9969 0x996A vuelta_de_mas_3 Un RET al que no llega nadie
+D 0x9A1A 0x9A38 terreno_alto Treinta caracteres, en tres grupos de diez: bosque, ladera del volcan y su cima
+D 0x9BA0 0x9BB2 sitios_de_los_puntos Nueve sitios: columna y linea
+D 0x9C18 0x9C24 letras_de_los_aeropuertos Linea, columna y letra: A, D, B y C
+D 0x9C24 0x9C2C orden_de_los_aeropuertos Linea y columna de A, B, C y D
+D 0x9C2C 0xA49C bloques Sesenta bloques de 6 por 6 caracteres
+D 0xA49C 0xA53E mapa 18 filas de 9 bloques
+D 0xA53E 0xAD3E dibujos_del_terreno 256 caracteres de ocho bytes
+D 0xAD3E 0xAD6B colores_lisos_del_terreno De los 45 primeros: un color por caracter
+D 0xAD6B 0xB403 colores_del_terreno De los otros 211, ocho bytes cada uno
+D 0xB403 0xB9E3 dibujos_del_panel 188 caracteres, para el tercio de abajo
+D 0xB9E3 0xBE2B colores_del_panel De los 137 primeros, ocho bytes cada uno
+D 0xBE2B 0xBE59 colores_lisos_del_panel De 46 mas: un color por caracter
+D 0xBE59 0xBE5E colores_de_mas Cinco bytes que no se leen
+D 0xBE5E 0xBEBA musica_titulo_a La portada, voz A
+D 0xBEBA 0xBF16 musica_titulo_b Voz B
+D 0xBF16 0xBF7B musica_titulo_c Voz C
+D 0xBF7B 0xBF9B musica_prueba_a Prueba superada, voz A
+D 0xBF9B 0xBFBB musica_prueba_b Voz B
+D 0xBFBB 0xBFDB musica_prueba_c Voz C
+D 0xBFDB 0xBFE7 musica_punto_a Un punto de control o un aeropuerto, voz A
+D 0xBFE7 0xBFF3 musica_punto_b Voz B
+D 0xBFF3 0xBFFF musica_punto_c Voz C
+D 0xBFFF 0xC000 relleno Un cero
+B 0x8010 ===== EL ARRANQUE Y LA VUELTA DEL JUEGO =====
+L 0x8010 inicio vuelve a la portada
+C 0x8010 prepara el VDP, el sonido y la interrupcion
+L 0x8016 vuelta_del_juego una vuelta mas
+C 0x8016 1.792 pasos
+L 0x8019 espera_de_la_vuelta
+C 0x801B hasta cero
+C 0x801E cuenta de diez: lo que dura una vuelta
+C 0x8022 cuenta de diez: lo que dura una vuelta
+C 0x8025 diez esperas por vuelta
+C 0x802B cuenta de diez: lo que dura una vuelta
+C 0x802E el viento: gira un poco y, a veces, empuja
+C 0x8031 el boton: despega, aterriza o suelta la bomba
+C 0x8034 mueve el avion, o reposta si esta parado en la gasolinera
+C 0x8037 coloca la pantalla en el mapa y dibuja el avion
+C 0x803A dibuja la sombra, mas lejos cuanto mas alto
+C 0x803D el punto blanco del mapa y el de la altitud
+C 0x8040 copia a la pantalla el trozo de mapa que toca
+C 0x8043 esta volando
+C 0x8046 volando no mira lo que pisa
+C 0x8049 en tierra: solo vale pista, pista de hierba o las letras
+L 0x804C segunda_mitad_de_la_vuelta
+C 0x804C mira el combustible y si el terreno es mas alto que el avion
+C 0x804F lo propio de cada prueba
+C 0x8052 sobre el terreno alto el aire sube
+C 0x8055 suma un segundo cada dos vueltas
+C 0x8058 dibuja la flecha del viento y la aguja
+C 0x805B DANGER y FUEL
+C 0x805E altitud, combustible y luces del viento
+L 0x8061 sigue_la_vuelta
+C 0x8061 una vuelta mas
+B 0x8064 ===== EL VIENTO =====
+L 0x8064 cambia_el_viento el viento: gira un poco y, a veces, empuja
+C 0x8064 cada cuanto cambia el viento
+C 0x8068 cada cuanto cambia el viento
+C 0x806C una de cada dos vueltas
+C 0x806E cada cuanto cambia el viento
+C 0x8071 de donde sopla el viento, de 1 a 8
+C 0x8075 un numero al azar, de 0 a 15
+C 0x8078 una de cada dieciseis veces gira a un lado
+C 0x807C y otra de cada dieciseis, al otro
+L 0x8084 gira_el_viento
+C 0x8086 pasado el ocho, otra vez el uno
+C 0x808A norte
+L 0x808E gira_el_viento_al_reves
+C 0x8090 por debajo del uno, el ocho
+C 0x8093 noroeste
+L 0x8095 que_hace_el_viento
+C 0x8095 de donde sopla el viento, de 1 a 8
+C 0x8098 un numero al azar, de 0 a 15
+C 0x809B dos de cada dieciseis veces, una bajada
+C 0x809F cinco de cada dieciseis, un empujon
+C 0x80A3 y las demas, calma
+C 0x80A5 el viento: 1 hunde, 2 en calma, 3 empuja
+L 0x80A9 corriente_hacia_abajo
+C 0x80A9 la luz amarilla
+C 0x80AB el viento: 1 hunde, 2 en calma, 3 empuja
+C 0x80AE esta volando
+C 0x80B1 en tierra no pasa nada
+C 0x80B3 la altitud
+C 0x80B6 dos menos
+C 0x80B8 la altitud
+L 0x80BC empujon
+C 0x80BC la luz roja
+C 0x80BE el viento: 1 hunde, 2 en calma, 3 empuja
+C 0x80C1 esta volando
+C 0x80C4 en tierra no pasa nada
+C 0x80C6 hacia donde vuela: 1 norte, 3 este, 5 sur, 7 oeste
+C 0x80CA de donde sopla el viento, de 1 a 8
+C 0x80CD de donde sopla
+C 0x80CE cuanto se separa del rumbo
+L 0x80D4 empujon_2
+L 0x80D6 empujon_3
+C 0x80D6 de frente no empuja
+C 0x80D9 casi de frente, tampoco
+C 0x80DC la linea del avion en el mapa
+C 0x80E0 la columna del avion en el mapa
+C 0x80E5 viene del norte
+C 0x80E9 viene del este
+C 0x80ED viene del sur
+C 0x80F1 viene del oeste: hacia el este
+L 0x80F4 empuja_al_sur
+L 0x80F7 empuja_al_oeste
+L 0x80FA empuja_al_norte
+L 0x80FB empujado
+C 0x80FB se sale del mapa: se acabo
+C 0x80FF la linea del avion en el mapa
+C 0x8103 la columna del avion en el mapa
+B 0x8107 ===== EL AVION =====
+L 0x8107 mueve_el_avion mueve el avion, o reposta si esta parado en la gasolinera
+C 0x8107 esta volando
+C 0x810A volando
+C 0x810D la linea del avion en el mapa
+C 0x8111 la columna del avion en el mapa
+C 0x8115 el caracter del mapa en la linea D, columna E
+C 0x8118 la S de la gasolinera
+C 0x811C los puntos de control que faltan
+C 0x811F en la primera prueba, si no quedan puntos, ha terminado
+C 0x8122 guarda el tiempo y los puntos de la prueba
+C 0x8125 ensena los puntos y pasa a la prueba siguiente
+L 0x8128 reposta
+C 0x812A esta repostando
+C 0x812D el combustible
+C 0x8130 7.000: el deposito lleno
+C 0x8139 cincuenta por vuelta
+C 0x813D el combustible
+C 0x8140 los tres volumenes, a cero
+C 0x8143 ruido repostar
+C 0x8146 pone los catorce registros del PSG, del 13 al 0
+L 0x814B no_reposta
+C 0x814C esta repostando
+L 0x814F vuela_o_rueda
+C 0x814F esta volando
+C 0x8152 en tierra, rueda
+C 0x8156 la linea del avion en el mapa
+C 0x815A la columna del avion en el mapa
+C 0x815E el mando, volando
+C 0x8161 adelante: pica
+C 0x8165 atras: sube
+C 0x8169 la aguja, cayendo
+C 0x816B la aguja del variometro: 1 sube, 2 corriente, 3 en tierra, 4 cae, 5 pica
+C 0x816E cada cuanto pierde altura
+C 0x8172 cada cuanto pierde altura
+C 0x8177 una de cada dos vueltas
+C 0x8179 cada cuanto pierde altura
+C 0x817C la altitud
+C 0x817F planeando se pierde altura
+C 0x8180 la altitud
+L 0x8183 sigue_volando
+C 0x8183 hacia donde se mueve
+C 0x8186 avanza un caracter en la direccion A
+L 0x818A sube
+C 0x818A el combustible
+C 0x818E sin combustible no sube
+C 0x8190 dieciseis de combustible
+C 0x8195 el combustible
+C 0x8198 la altitud
+C 0x819B dos mas de altitud
+C 0x819D 240 como mucho
+C 0x81A1 el techo
+L 0x81A3 sube_2
+C 0x81A3 la altitud
+C 0x81A6 hacia donde vuela: 1 norte, 3 este, 5 sur, 7 oeste
+C 0x81A9 hacia donde se mueve
+C 0x81AC avanza un caracter en la direccion A
+L 0x81B0 pica
+C 0x81B0 la altitud
+C 0x81B3 dos menos de altitud
+C 0x81B5 la altitud
+C 0x81B8 hacia donde vuela: 1 norte, 3 este, 5 sur, 7 oeste
+C 0x81BB hacia donde se mueve
+C 0x81BE avanza un caracter en la direccion A
+L 0x81C2 avanza_un_cuadro avanza un caracter en la direccion A
+C 0x81C2 al norte
+C 0x81C6 al noreste
+C 0x81CA al este
+C 0x81CE al sureste
+C 0x81D2 al sur
+C 0x81D6 al suroeste
+C 0x81DA al oeste
+C 0x81DE al noroeste
+L 0x81E3 al_norte
+L 0x81E6 al_noreste
+L 0x81EA al_este
+L 0x81ED al_sureste
+L 0x81F1 al_sur
+L 0x81F4 al_suroeste
+L 0x81F8 al_oeste
+L 0x81FB al_noroeste
+L 0x81FD ha_avanzado
+C 0x81FD se sale del mapa: se acabo
+C 0x8201 la linea del avion en el mapa
+C 0x8205 la columna del avion en el mapa
+L 0x8209 rueda_por_tierra
+C 0x8209 esta repostando
+C 0x820C repostando, no se calla el ruido
+C 0x820F esta en el aeropuerto que tocaba
+C 0x8212 ni sonando la musiquilla
+C 0x8215 los tres volumenes, a cero
+L 0x8218 rueda_por_tierra_2
+C 0x8218 la linea del avion en el mapa
+C 0x821C la columna del avion en el mapa
+C 0x8220 el mando, en tierra
+C 0x8223 adelante
+C 0x8227 a la derecha
+C 0x822B atras
+C 0x822F a la izquierda
+L 0x8234 mira_si_choca mira el combustible y si el terreno es mas alto que el avion
+C 0x8234 el combustible
+C 0x8237 se ha pasado de cero
+C 0x823F ni una gota
+C 0x8242 el combustible
+C 0x8245 altitud, combustible y luces del viento
+L 0x8248 mira_si_choca_2
+C 0x8248 esta volando
+C 0x824B en tierra no
+C 0x824D la altitud
+C 0x8251 por debajo de cero
+C 0x8257 la altitud
+C 0x825A altitud, combustible y luces del viento
+L 0x825D terreno_debajo
+C 0x825D la altitud
+C 0x8262 la linea del avion en el mapa
+C 0x8266 la columna del avion en el mapa
+C 0x826A el caracter del mapa en la linea D, columna E
+C 0x826D 0, llano; 1, bosque; 2, ladera del volcan; 3, su cima
+C 0x8271 terreno llano
+C 0x8274 bosque o ladera
+L 0x827C terreno_llano
+L 0x827D sobre_el_bosque
+C 0x827E hay que pasar a 16 o mas
+C 0x8280 un avion menos
+L 0x8284 sobre_la_ladera
+C 0x8285 a 51 o mas
+C 0x8287 un avion menos
+L 0x828B sobre_el_volcan
+C 0x828C a 151 o mas
+C 0x828E un avion menos
+L 0x8292 dibuja_el_avion coloca la pantalla en el mapa y dibuja el avion
+C 0x8292 la columna del avion en el mapa
+C 0x8295 el avion, en la columna 12
+C 0x8297 la columna del mapa a la izquierda de la pantalla
+C 0x829A la linea del avion en el mapa
+C 0x829D y en la linea 8
+C 0x829F la linea del mapa arriba de la pantalla
+C 0x82A2 la columna del avion en el mapa
+C 0x82A5 cerca del borde izquierdo
+C 0x82AA la columna del mapa a la izquierda de la pantalla
+L 0x82AF borde_derecho
+C 0x82AF cerca del borde derecho
+C 0x82B3 la pantalla ya no se mueve mas
+C 0x82B5 la columna del mapa a la izquierda de la pantalla
+L 0x82B8 borde_de_arriba
+C 0x82B8 la linea del avion en el mapa
+C 0x82BB cerca del borde de arriba
+C 0x82C0 la linea del mapa arriba de la pantalla
+L 0x82C6 borde_de_abajo
+C 0x82C6 cerca del borde de abajo
+C 0x82CA la pantalla ya no se mueve mas
+C 0x82CC la linea del mapa arriba de la pantalla
+L 0x82CF de_mapa_a_pantalla
+C 0x82CF la linea del mapa arriba de la pantalla
+C 0x82D3 la linea del avion en el mapa
+C 0x82D7 por ocho puntos
+C 0x82DD la linea del avion en la pantalla
+C 0x82E0 la columna del mapa a la izquierda de la pantalla
+C 0x82E4 la columna del avion en el mapa
+C 0x82E8 por ocho: de caracteres a puntos
+C 0x82EE la columna del avion en la pantalla
+C 0x82F1 la linea del avion en la pantalla
+C 0x82F5 la columna del avion en la pantalla
+C 0x82F9 la altitud
+C 0x82FC por debajo de 50, el dibujo pequeno
+C 0x8301 los otros dos son mayores: se centran
+C 0x8303 la linea del dibujo
+C 0x8309 la columna del dibujo
+C 0x830C la altitud
+C 0x830F por debajo de 150, el mediano
+C 0x8313 el grande
+C 0x8315 el tamano del dibujo: 10h, 30h o 50h
+L 0x831A avion_mediano
+C 0x831A el mediano
+C 0x831C el tamano del dibujo: 10h, 30h o 50h
+L 0x8321 avion_pequeno
+C 0x8322 la linea del dibujo
+C 0x8326 la columna del dibujo
+C 0x8329 el pequeno
+C 0x832B el tamano del dibujo: 10h, 30h o 50h
+L 0x832E pone_el_avion
+C 0x832E esta volando
+C 0x8331 en tierra mira hacia donde se mueve
+C 0x8334 hacia donde mira en tierra
+C 0x8337 hacia donde vuela: 1 norte, 3 este, 5 sur, 7 oeste
+L 0x833A pone_el_avion_2
+C 0x833A hacia donde vuela: 1 norte, 3 este, 5 sur, 7 oeste
+C 0x833E cuatro dibujos por direccion
+C 0x8343 el tamano del dibujo: 10h, 30h o 50h
+C 0x8347 el dibujo del avion
+C 0x834A la linea del dibujo
+C 0x8353 la columna del dibujo
+C 0x835C el dibujo del avion
+C 0x8365 rojo claro
+L 0x836E dibuja_la_sombra dibuja la sombra, mas lejos cuanto mas alto
+C 0x836E la columna del avion en la pantalla
+C 0x8372 la altitud
+C 0x8375 un punto por cada cuatro de altitud
+C 0x837A la columna de la sombra
+C 0x837D fuera de la pantalla
+C 0x8382 el caracter del mapa donde cae
+C 0x8389 la columna del mapa a la izquierda de la pantalla
+C 0x838E la altitud
+C 0x8393 la linea del avion en el mapa
+C 0x8397 el caracter del mapa en la linea D, columna E
+C 0x839A 0, llano; 1, bosque; 2, ladera del volcan; 3, su cima
+C 0x839E terreno llano
+C 0x83A1 bosque o ladera
+L 0x83A9 sombra_en_el_llano
+L 0x83AB sombra_en_el_bosque
+C 0x83AB entre 16
+L 0x83AD sombra_en_la_ladera
+L 0x83AF sombra_en_el_volcan
+C 0x83B3 la columna de la sombra
+C 0x83B6 sobre lo alto, la sombra cae mas cerca
+C 0x83B7 la columna de la sombra
+L 0x83BA pone_la_sombra
+C 0x83BA la linea del avion en la pantalla
+C 0x83C3 la columna de la sombra
+C 0x83CC hacia donde vuela: 1 norte, 3 este, 5 sur, 7 oeste
+C 0x83D5 siempre el dibujo pequeno
+C 0x83DE negra si vuela; en tierra, transparente
+L 0x83E8 quita_la_sombra
+C 0x83E8 fuera de la pantalla
+L 0x83F1 mira_el_boton el boton: despega, aterriza o suelta la bomba
+C 0x83F1 la barra o el boton del mando 1
+L 0x83F6 barra_o_boton la barra o el boton del mando 1
+C 0x83F6 la barra
+C 0x83FC el boton
+L 0x8404 mira_el_boton_2
+C 0x8407 esta volando
+C 0x840A en tierra, despega
+C 0x840E la altitud
+C 0x8411 solo se aterriza por debajo de seis
+C 0x8417 la altitud
+C 0x841A esta volando
+C 0x841D la aguja, en tierra
+C 0x841F la aguja del variometro: 1 sube, 2 corriente, 3 en tierra, 4 cae, 5 pica
+C 0x8422 hacia donde vuela: 1 norte, 3 este, 5 sur, 7 oeste
+C 0x8427 en tierra solo mira a cuatro sitios
+C 0x8429 hacia donde mira en tierra
+C 0x842C ruido aterrizar
+C 0x842F pone los catorce registros del PSG, del 13 al 0
+C 0x8432 rueda tres caracteres, si va al este o al oeste
+L 0x8438 suelta_la_bomba
+C 0x8438 que prueba es: 0 POINT CHECK, 1 LANDING, 2 SHOOTING, 3 FLYING TIME
+C 0x843B solo en SHOOTING
+C 0x843F la bomba: FFh, cayendo; otra cosa, la explosion
+C 0x8442 todavia cae la anterior
+C 0x8445 la columna del avion en el mapa
+C 0x8448 la columna de la bomba
+C 0x844B columna, linea, rumbo y altitud
+C 0x844E 4 bytes
+C 0x8450 cayendo
+C 0x8452 la bomba: FFh, cayendo; otra cosa, la explosion
+C 0x8456 la bomba ha dado en el blanco
+L 0x845C despega
+C 0x845C ya puede despegar
+C 0x845F le falta carrera
+C 0x8464 esta volando
+C 0x8467 la aguja
+C 0x8469 la aguja del variometro: 1 sube, 2 corriente, 3 en tierra, 4 cae, 5 pica
+C 0x846C ya esta a seis de altitud
+C 0x846E la altitud
+C 0x8471 hacia donde mira en tierra
+C 0x8474 hacia donde vuela: 1 norte, 3 este, 5 sur, 7 oeste
+C 0x8477 hacia donde se mueve
+L 0x847A mira_el_mando
+C 0x847A los cursores
+C 0x8480 el mando 1
+C 0x8489 el mando, volando
+C 0x848C el mando, en tierra
+C 0x848F esta volando
+C 0x8492 en tierra va aparte
+C 0x8497 atras
+C 0x849B adelante
+C 0x849F a la derecha
+C 0x84A3 a la izquierda
+C 0x84A7 ruido en calma
+C 0x84AA pone los catorce registros del PSG, del 13 al 0
+L 0x84AE mando_adelante
+C 0x84AE el mando, volando
+C 0x84B1 la aguja, picando
+C 0x84B3 la aguja del variometro: 1 sube, 2 corriente, 3 en tierra, 4 cae, 5 pica
+L 0x84B7 mando_atras
+C 0x84B8 el combustible
+C 0x84BC sin combustible
+C 0x84C0 el mando, volando
+C 0x84C3 la aguja, subiendo
+C 0x84C5 la aguja del variometro: 1 sube, 2 corriente, 3 en tierra, 4 cae, 5 pica
+C 0x84C8 el motor empieza de nuevo
+C 0x84CB el motor, subiendo
+L 0x84CF sin_combustible
+C 0x84D0 el mando, volando
+C 0x84D3 los tres volumenes, a cero
+C 0x84D6 ruido en calma
+C 0x84D9 pone los catorce registros del PSG, del 13 al 0
+L 0x84DD gira_a_la_derecha
+C 0x84DD el mando, volando
+C 0x84E0 el motor empieza de nuevo
+C 0x84E3 el silbido del giro
+C 0x84E6 hacia donde vuela: 1 norte, 3 este, 5 sur, 7 oeste
+C 0x84EA pasado el ocho, otra vez el uno
+C 0x84EE norte
+C 0x84F0 hacia donde vuela: 1 norte, 3 este, 5 sur, 7 oeste
+C 0x84F3 hacia donde se mueve
+L 0x84F7 gira_a_la_izquierda
+C 0x84F7 el mando, volando
+C 0x84FA el motor empieza de nuevo
+C 0x84FD el silbido del giro
+C 0x8500 hacia donde vuela: 1 norte, 3 este, 5 sur, 7 oeste
+C 0x8504 por debajo del uno, el ocho
+C 0x8508 noroeste
+C 0x850A hacia donde vuela: 1 norte, 3 este, 5 sur, 7 oeste
+C 0x850D hacia donde se mueve
+L 0x8511 ha_girado
+C 0x8511 hacia donde vuela: 1 norte, 3 este, 5 sur, 7 oeste
+C 0x8514 hacia donde se mueve
+L 0x8518 mando_en_tierra
+C 0x8519 el mando, en tierra
+C 0x851D a la derecha
+C 0x8521 a la izquierda
+C 0x8526 cuanto lleva el mando a la derecha, en tierra
+C 0x8529 cuanto lleva el mando a la izquierda, en tierra
+C 0x852C ya puede despegar
+L 0x8531 carrera_a_la_derecha
+C 0x8531 cuanto lleva el mando a la derecha, en tierra
+C 0x8535 cuanto lleva el mando a la derecha, en tierra
+C 0x8538 cuatro vueltas seguidas
+C 0x853C ya puede despegar
+C 0x853E ya puede despegar
+L 0x8541 carrera_a_la_derecha_2
+C 0x8542 cuanto lleva el mando a la izquierda, en tierra
+L 0x8547 carrera_a_la_izquierda
+C 0x8547 cuanto lleva el mando a la izquierda, en tierra
+C 0x854B cuanto lleva el mando a la izquierda, en tierra
+C 0x854E cuatro vueltas seguidas
+C 0x8552 ya puede despegar
+C 0x8554 ya puede despegar
+L 0x8557 carrera_a_la_izquierda_2
+C 0x8558 cuanto lleva el mando a la derecha, en tierra
+L 0x855B apunta_el_mando
+C 0x855C sin tocar nada, mira donde miraba
+C 0x855E hacia donde mira en tierra
+L 0x8562 rueda_al_aterrizar rueda tres caracteres, si va al este o al oeste
+C 0x8562 la linea del avion en el mapa
+C 0x8566 la columna del avion en el mapa
+C 0x856A tres
+C 0x856C hacia donde vuela: 1 norte, 3 este, 5 sur, 7 oeste
+C 0x856F al este
+C 0x8573 al oeste
+L 0x8578 rueda_al_este
+L 0x857F rueda_al_oeste
+L 0x8586 rueda_un_cuadro
+C 0x8587 la columna del avion en el mapa
+C 0x858C coloca la pantalla en el mapa y dibuja el avion
+C 0x858F dibuja la sombra, mas lejos cuanto mas alto
+C 0x8592 dibuja el punto de control, si se ve
+C 0x8595 copia a la pantalla el trozo de mapa que toca
+C 0x859C en tierra: solo vale pista, pista de hierba o las letras
+C 0x859F 32.768 pasos
+L 0x85A2 rueda_un_cuadro_2
+C 0x85A2 solo cuenta
+L 0x85AA apaga_el_motor el motor empieza de nuevo
+C 0x85AB el motor ya suena
+C 0x85AE el tono del motor
+C 0x85B1 cada cuanto cambia el tono del motor
+L 0x85B5 sube_el_mapa copia a la pantalla el trozo de mapa que toca
+C 0x85B5 la linea del mapa arriba de la pantalla
+C 0x85B9 54 caracteres por linea
+C 0x85BB multiplica H por E
+C 0x85BE la columna del mapa a la izquierda de la pantalla
+C 0x85C5 el mapa, 72 por 78
+C 0x85CC dieciseis lineas
+L 0x85CE sube_una_linea
+C 0x85CF de 24 caracteres
+C 0x85D9 la linea siguiente del mapa
+C 0x85DD un renglon de la pantalla
+L 0x85E7 mira_el_borde se sale del mapa: se acabo
+C 0x85E9 por encima de la primera
+C 0x85ED por debajo de la ultima
+C 0x85F3 por la izquierda
+C 0x85F7 por la derecha
+L 0x85FC fuera_del_mapa
+L 0x8600 mira_lo_que_pisa en tierra: solo vale pista, pista de hierba o las letras
+C 0x8600 la linea del avion en el mapa
+C 0x8604 la columna del avion en el mapa
+C 0x8608 el caracter del mapa en la linea D, columna E
+C 0x860B las letras A, C y D
+C 0x860E la B
+C 0x8611 pista
+C 0x8614 pista
+C 0x8617 lo que hay antes, no vale
+C 0x8619 un avion menos
+C 0x861C lo que hay despues, tampoco
+C 0x861E un avion menos
+C 0x8621 pistas y helipuertos
+C 0x8624 entre medias, edificios
+C 0x8627 un avion menos
+B 0x862A ===== EL PANEL =====
+L 0x862A escribe_el_panel altitud, combustible y luces del viento
+C 0x862A esta volando
+C 0x862D en tierra
+C 0x8630 la altitud
+C 0x8633 volando a altitud cero: se estrella
+C 0x8634 un avion menos
+L 0x8637 escribe_el_panel_2
+C 0x863C la altitud
+C 0x8640 escribe HL en tres cifras
+C 0x8643 el combustible
+C 0x8649 escribe HL en cuatro cifras
+C 0x864C la luz roja, apagada
+C 0x864E pone la luz roja
+C 0x8651 la amarilla, apagada
+C 0x8653 pone la luz amarilla
+C 0x8656 la verde, apagada
+C 0x8658 pone la luz verde
+C 0x865B cada cuanto cambian las luces
+C 0x865F cada cuanto cambian las luces
+C 0x8665 una de cada tres vueltas
+C 0x8667 cada cuanto cambian las luces
+C 0x866A el viento: 1 hunde, 2 en calma, 3 empuja
+C 0x866D en calma
+C 0x8670 el viento hunde
+C 0x8675 calma
+C 0x867C el viento empuja
+L 0x8682 luz_roja el viento empuja
+C 0x8682 encendida
+L 0x8684 pone_la_luz_roja pone la luz roja
+L 0x868B luz_amarilla el viento hunde
+C 0x868B encendida
+L 0x868D pone_la_luz_amarilla pone la luz amarilla
+L 0x8694 luz_verde calma
+C 0x8694 encendida
+L 0x8696 pone_la_luz_verde pone la luz verde
+L 0x869D escribe_la_prueba
+C 0x869D que prueba es: 0 POINT CHECK, 1 LANDING, 2 SHOOTING, 3 FLYING TIME
+C 0x86A1 cinco letras por prueba
+C 0x86A3 multiplica H por E
+C 0x86A7 letras de las pruebas
+C 0x86AB el que toca
+L 0x86B6 escribe_la_que_falta escribe cuantos faltan
+C 0x86B6 A, en DE
+C 0x86B9 cifras del letrero
+C 0x86BC el que toca
+B 0x86DF ===== PREPARAR LA PANTALLA =====
+L 0x86DF prepara_la_maquina prepara el VDP, el sonido y la interrupcion
+C 0x86DF pone los ocho registros del VDP
+C 0x86E2 apaga la pantalla
+C 0x86E5 prepara el PSG y el gancho de la interrupcion
+C 0x86E8 enciende la pantalla
+L 0x86ED pone_los_registros_del_vdp pone los ocho registros del VDP
+C 0x86ED del registro 0
+C 0x86EF registros del vdp
+L 0x86F2 pone_un_registro
+C 0x86FB al 7
+L 0x8709 sube_todos_los_dibujos
+C 0x8709 apaga la pantalla
+C 0x870C borra dibujos y colores de los tres tercios
+C 0x870F quita todos los sprites
+C 0x8712 los dos tercios de arriba, iguales
+L 0x8717 sube_el_terreno
+C 0x871B 256 caracteres
+C 0x872B el tercio de abajo
+C 0x8731 2 KB, y el panel solo llena 1.504
+C 0x8741 sprites pequenos
+C 0x8747 doce sprites de ocho bytes
+L 0x8749 sube_los_sprites_pequenos
+C 0x8753 cada uno en su hueco de 32
+C 0x8761 2 KB, aunque el avion solo ocupa 512
+C 0x8767 sube los colores
+B 0x876D ===== PERDER Y PASAR DE PRUEBA =====
+L 0x876D pierde_un_avion un avion menos
+C 0x876F espera B veces 65.536 pasos
+C 0x8772 los aviones que quedan
+C 0x8776 los aviones que quedan
+C 0x8779 todavia quedan
+C 0x877D ensena los tiempos y los puntos de las cuatro pruebas
+C 0x8780 vuelve a la portada
+L 0x8783 prueba_superada ensena los puntos y pasa a la prueba siguiente
+C 0x8783 fuera la vuelta que quedaba pendiente
+C 0x8785 toca la musica de prueba superada y espera
+C 0x8788 ensena los tiempos y los puntos de las cuatro pruebas
+C 0x878B que prueba es: 0 POINT CHECK, 1 LANDING, 2 SHOOTING, 3 FLYING TIME
+C 0x878F que prueba es: 0 POINT CHECK, 1 LANDING, 2 SHOOTING, 3 FLYING TIME
+C 0x8792 las cuatro
+C 0x8799 espera B veces 65.536 pasos
+C 0x879C vuelve a la portada
+L 0x879F portada
+C 0x879F borra la partida
+C 0x87A2 borra las variables de la prueba
+C 0x87A5 puntos azules
+C 0x87AA los dos tercios de arriba
+C 0x87B0 escribe GLIDER en puntos rojos
+C 0x87B3 enciende la pantalla
+C 0x87B6 quita todos los sprites
+C 0x87B9 las tres voces
+C 0x87BB calla las voces del numero A
+C 0x87C7 la musica de la voz A
+C 0x87CA la musica de la voz B
+C 0x87CE la musica de la voz C
+C 0x87D2 la musica de la voz A
+C 0x87D5 la musica de la voz B
+C 0x87D8 la musica de la voz C
+C 0x87DB las tres voces
+C 0x87DD pone musica en las voces del numero A
+L 0x87E0 espera_a_empezar
+C 0x87E0 la barra o el boton del mando 1
+C 0x87E5 las tres voces
+C 0x87E7 calla las voces del numero A
+C 0x87EA cuatro aviones
+C 0x87EC los aviones que quedan
+C 0x87EF pone la pantalla en gris
+C 0x87F2 letras game start
+C 0x87F5 escribe once letras en medio
+L 0x87FA pantalla_lisa pone la pantalla en gris
+C 0x8800 gris, arriba
+C 0x880B gris, abajo
+L 0x8811 escribe_once_letras escribe once letras en medio
+L 0x881B empieza_la_partida
+C 0x881B quita todos los sprites
+C 0x881E enciende la pantalla
+C 0x8823 espera B veces 65.536 pasos
+L 0x8826 empieza_la_prueba
+C 0x8826 pone la pantalla en gris
+C 0x8829 que prueba es: 0 POINT CHECK, 1 LANDING, 2 SHOOTING, 3 FLYING TIME
+C 0x882D once letras por prueba
+C 0x882F multiplica H por E
+C 0x8833 letras point check
+C 0x8837 el que toca
+C 0x8838 escribe once letras en medio
+C 0x883B quita todos los sprites
+C 0x8840 espera B veces 65.536 pasos
+C 0x8843 dibuja los cuatro trozos del panel
+C 0x8846 un avion pequeno por cada uno de repuesto
+L 0x884C dibuja_el_panel dibuja los cuatro trozos del panel
+C 0x884C panel 1
+C 0x8852 dibuja un trozo de ocho por ocho caracteres
+C 0x8855 panel 2
+C 0x885B dibuja un trozo de ocho por ocho caracteres
+C 0x885E panel 3
+C 0x8864 dibuja un trozo de ocho por ocho caracteres
+C 0x8867 panel 4
+C 0x886D dibuja un trozo de ocho por ocho caracteres
+L 0x8871 dibuja_ocho_por_ocho dibuja un trozo de ocho por ocho caracteres
+C 0x8871 ocho filas
+L 0x8873 dibuja_ocho_por_ocho_2
+C 0x8882 un renglon de la pantalla
+L 0x888C coloca_todo
+C 0x888C mapa pequeno 1
+C 0x888F a la derecha, arriba
+C 0x8892 dibuja un trozo de ocho por ocho caracteres
+C 0x8895 mapa pequeno 2
+C 0x8898 y debajo
+C 0x889B dibuja un trozo de ocho por ocho caracteres
+C 0x889E borra las variables de la prueba
+C 0x88A1 norte
+C 0x88A3 de donde sopla el viento, de 1 a 8
+C 0x88A6 hacia donde vuela: 1 norte, 3 este, 5 sur, 7 oeste
+C 0x88A9 hacia donde mira en tierra
+C 0x88AC el ultimo numero al azar
+C 0x88AF hacia donde se mueve
+C 0x88B2 cada cuanto cambia el viento
+C 0x88B5 por donde hay que cruzar el punto de control
+C 0x88B8 los puntos de control que faltan
+C 0x88BB en calma
+C 0x88BD el viento: 1 hunde, 2 en calma, 3 empuja
+C 0x88C0 cada cuanto pierde altura
+C 0x88C3 en tierra
+C 0x88C5 la aguja del variometro: 1 sube, 2 corriente, 3 en tierra, 4 cae, 5 pica
+C 0x88C8 cada cuanto cambian las luces
+C 0x88CB cada cuanto cambia el aviso
+C 0x88CE columna 21
+C 0x88D0 la columna del avion en el mapa
+C 0x88D3 linea 25: el helipuerto de la isla grande
+C 0x88D5 la linea del avion en el mapa
+C 0x88D8 el primer punto de control, en la linea 69
+C 0x88DA la linea del punto de control
+C 0x88DD columna 21
+C 0x88DF la columna del punto de control
+C 0x88E2 un numero al azar, de 0 a 15
+C 0x88E5 del 0 al 7
+C 0x88E7 cual de los nueve sitios toca
+C 0x88EA 3.000 de combustible
+C 0x88ED el combustible
+C 0x88F0 borra el mapa
+C 0x88F3 monta el mapa entero con bloques de seis por seis
+C 0x88F6 enciende la pantalla
+L 0x88FC pantalla_de_los_puntos ensena los tiempos y los puntos de las cuatro pruebas
+C 0x88FC pone la pantalla en gris
+C 0x88FF quita todos los sprites
+C 0x8902 escribe tiempos y puntos en la pantalla de resultados
+C 0x8905 letras score
+C 0x8911 cuatro pruebas
+C 0x8913 letras round
+L 0x8919 pantalla_de_los_puntos_2
+C 0x8924 siete columnas mas alla
+C 0x892D letras abcd
+C 0x8933 A, B, C y D
+L 0x8935 pantalla_de_los_puntos_3
+C 0x893E siete columnas mas alla
+C 0x8949 los dos puntos del reloj
+C 0x894E cuatro
+L 0x8950 pantalla_de_los_puntos_4
+C 0x8958 siete columnas mas alla
+C 0x8961 espera B veces 65.536 pasos
+L 0x8965 sube_todos_los_colores sube los colores
+C 0x8965 el primer tercio
+C 0x896E el segundo, igual
+C 0x8977 el panel
+L 0x8981 colores_del_terreno_a_la_vram
+C 0x8982 45 caracteres de un solo color
+C 0x8984 un color entero por caracter
+C 0x8988 45 por ocho
+L 0x8997 colores_del_panel_a_la_vram
+C 0x8997 137 caracteres
+C 0x89A7 y 46 de un solo color
+C 0x89AA un color entero por caracter
+L 0x89AE colores_lisos_a_la_vram un color entero por caracter
+C 0x89B3 las ocho lineas iguales
+C 0x89BA el caracter siguiente
+L 0x89C5 dibuja_los_que_quedan un avion pequeno por cada uno de repuesto
+C 0x89C5 los aviones que quedan
+C 0x89C8 el que se esta usando no cuenta
+C 0x89CF columna 195
+L 0x89D4 dibuja_los_que_quedan_2
+C 0x89E4 el dibujo pequeno
+C 0x89EC rojo
+C 0x89F7 doce puntos mas alla
+L 0x89FF no_queda_ninguno
+C 0x89FF fuera de la pantalla
+L 0x8A08 escribe_el_titulo escribe GLIDER en puntos rojos
+C 0x8A08 titulo
+C 0x8A0E 36 bytes
+L 0x8A10 escribe_el_titulo_2
+C 0x8A12 ocho puntos
+L 0x8A14 escribe_el_titulo_3
+C 0x8A15 los bits altos, abajo
+C 0x8A19 azul
+L 0x8A1D punto_rojo
+C 0x8A1D rojo
+L 0x8A1F pone_el_punto
+C 0x8A2F dibuja los cuatro trozos del panel
+L 0x8A33 apaga_la_pantalla apaga la pantalla
+C 0x8A33 el registro 1
+C 0x8A35 apagada
+L 0x8A3B enciende_la_pantalla enciende la pantalla
+C 0x8A3B el registro 1
+C 0x8A3D encendida, con sprites de 16 por 16
+L 0x8A43 toca_la_de_superada toca la musica de prueba superada y espera
+C 0x8A43 las tres voces
+C 0x8A45 calla las voces del numero A
+C 0x8A51 la musica de la voz A
+C 0x8A54 la musica de la voz B
+C 0x8A58 la musica de la voz C
+C 0x8A5C la musica de la voz A
+C 0x8A5F la musica de la voz B
+C 0x8A62 la musica de la voz C
+C 0x8A65 las tres voces
+C 0x8A67 pone musica en las voces del numero A
+L 0x8A6A espera_a_que_acabe
+C 0x8A6A que voces siguen sonando
+C 0x8A6D la voz B
+L 0x8A72 espera_larga espera B veces 65.536 pasos
+L 0x8A75 espera_larga_2
+C 0x8A75 solo cuenta
+L 0x8A7D borra_el_mapa borra el mapa
+C 0x8A7D el mapa, 72 por 78
+C 0x8A80 el mapa, 54 por 108 caracteres
+C 0x8A87 el mapa, 54 por 108 caracteres
+C 0x8A8A 5833 bytes
+L 0x8A8D borra_la_partida borra la partida
+C 0x8A96 a cero
+C 0x8A9A 128 bytes
+L 0x8A9D borra_la_prueba borra las variables de la prueba
+C 0x8A9D cuenta de diez: lo que dura una vuelta
+C 0x8AA7 cuenta de diez: lo que dura una vuelta
+C 0x8AAA 767 bytes
+B 0x8C96 ===== LA BOMBA =====
+L 0x8C96 cae_la_bomba cae cinco de altitud y avanza un caracter por vuelta
+C 0x8C96 la bomba: FFh, cayendo; otra cosa, la explosion
+C 0x8C99 no hay
+C 0x8C9B ya ha estallado
+C 0x8CA0 la altitud de la bomba
+C 0x8CA3 ha llegado al suelo
+C 0x8CA7 cinco menos
+C 0x8CA9 la altitud de la bomba
+C 0x8CAC hacia donde cae la bomba
+C 0x8CAF al norte
+C 0x8CB2 al noreste
+C 0x8CB5 al este
+C 0x8CB8 al sureste
+C 0x8CBB al sur
+C 0x8CBE al suroeste
+C 0x8CC1 al oeste
+C 0x8CC4 al noroeste
+L 0x8CC8 bomba_al_noreste
+L 0x8CCD bomba_al_sureste
+L 0x8CD2 bomba_al_suroeste
+L 0x8CD7 bomba_al_noroeste
+L 0x8CDC bomba_al_norte
+C 0x8CDC la linea de la bomba
+C 0x8CDF fuera del mapa
+C 0x8CE0 la bomba se sale del mapa
+C 0x8CE4 la linea de la bomba
+L 0x8CE8 bomba_al_sur
+C 0x8CE8 la linea de la bomba
+C 0x8CEB fuera del mapa
+C 0x8CED la bomba se sale del mapa
+C 0x8CF1 la linea de la bomba
+L 0x8CF5 bomba_al_oeste
+C 0x8CF5 la columna de la bomba
+C 0x8CF8 fuera del mapa
+C 0x8CF9 la bomba se sale del mapa
+C 0x8CFD la columna de la bomba
+L 0x8D01 bomba_al_este
+C 0x8D01 la columna de la bomba
+C 0x8D04 fuera del mapa
+C 0x8D06 la bomba se sale del mapa
+C 0x8D0A la columna de la bomba
+L 0x8D0E bomba_perdida la bomba se sale del mapa
+C 0x8D0F la bomba: FFh, cayendo; otra cosa, la explosion
+L 0x8D13 estalla_la_bomba
+C 0x8D13 dieciseis vueltas de explosion
+C 0x8D15 la bomba: FFh, cayendo; otra cosa, la explosion
+C 0x8D18 la columna de la bomba
+C 0x8D1C la linea de la bomba
+C 0x8D20 el mapa, 72 por 78
+C 0x8D23 54 caracteres por linea
+L 0x8D26 estalla_la_bomba_2
+C 0x8D2B un helipuerto son cuatro caracteres
+C 0x8D2E del B1h al B4h
+C 0x8D33 la bomba ha dado en el blanco
+C 0x8D36 la columna de la bomba
+C 0x8D3A la linea de la bomba
+C 0x8D3E ese trozo, borrado del mapa
+C 0x8D40 pone un caracter en el mapa
+L 0x8D44 dura_la_explosion
+C 0x8D44 la bomba: FFh, cayendo; otra cosa, la explosion
+C 0x8D47 ya ha terminado
+C 0x8D4A la bomba: FFh, cayendo; otra cosa, la explosion
+B 0x8D4E ===== LOS RUIDOS DEL AVION =====
+L 0x8D4E ruido_del_motor el motor, subiendo
+C 0x8D4E el motor ya suena
+C 0x8D51 ya suena
+C 0x8D54 sonido motor
+L 0x8D58 ruido_del_motor_2
+C 0x8D62 el mezclador va aparte
+C 0x8D64 pone las voces y respeta los dos puertos
+C 0x8D67 del 0 al 13
+C 0x8D6B empieza lento
+C 0x8D6D el motor ya suena
+C 0x8D70 el tono del motor
+C 0x8D74 cada cuanto cambia el tono del motor
+L 0x8D78 acelera_el_motor
+C 0x8D78 cada cuanto cambia el tono del motor
+C 0x8D7B una vuelta de cada 256
+C 0x8D7D cada cuanto cambia el tono del motor
+C 0x8D81 el tono del motor
+C 0x8D84 ya no puede ir mas deprisa
+C 0x8D87 el tono del motor
+C 0x8D8B el periodo de la envolvente
+L 0x8D9E ruido_del_giro el silbido del giro
+C 0x8D9E el motor ya suena
+C 0x8DA1 ya suena
+C 0x8DA4 sonido giro
+C 0x8DA7 pone las voces y respeta los dos puertos
+L 0x8DAA ruido_del_giro_2
+C 0x8DB4 hasta el 13
+C 0x8DB8 ya suena
+C 0x8DBA el motor ya suena
+C 0x8DBD treinta pasos
+C 0x8DBF el tono del motor
+C 0x8DC3 cada cuanto cambia el tono del motor
+L 0x8DC7 baja_el_silbido
+C 0x8DC7 cada cuanto cambia el tono del motor
+C 0x8DCA cada tres vueltas de 256
+C 0x8DCC cada cuanto cambia el tono del motor
+C 0x8DD0 el tono del motor
+C 0x8DD3 ya ha bajado del todo
+C 0x8DD6 el tono del motor
+C 0x8DDA la voz A
+C 0x8DDD su tono
+C 0x8DE4 la voz B, mas aguda
+C 0x8DE7 su tono
+C 0x8DED la voz C, mas grave
+C 0x8DF0 su tono
+B 0x8DFC ===== CHOCAR =====
+L 0x8DFC se_acabo_el_tiempo
+C 0x8DFC los tres volumenes, a cero
+L 0x8DFF cae_dando_vueltas
+C 0x8DFF la altitud
+C 0x8E02 ya esta en el suelo
+C 0x8E03 un avion menos
+C 0x8E06 la altitud
+C 0x8E09 acaba de llegar
+C 0x8E0A un avion menos
+C 0x8E0C hacia donde vuela: 1 norte, 3 este, 5 sur, 7 oeste
+C 0x8E0F gira a la izquierda mientras cae
+C 0x8E13 del uno, al ocho
+L 0x8E15 cae_dando_vueltas_2
+C 0x8E16 hacia donde vuela: 1 norte, 3 este, 5 sur, 7 oeste
+C 0x8E19 coloca la pantalla en el mapa y dibuja el avion
+C 0x8E1C dibuja la sombra, mas lejos cuanto mas alto
+C 0x8E1F espera 4.095 pasos
+L 0x8E24 se_estrella un avion menos
+C 0x8E24 los tres volumenes, a cero
+C 0x8E27 ruido choque
+C 0x8E2A pone los catorce registros del PSG, del 13 al 0
+C 0x8E2E la altitud
+C 0x8E31 coloca la pantalla en el mapa y dibuja el avion
+C 0x8E34 dibuja la sombra, mas lejos cuanto mas alto
+C 0x8E37 espera 4.095 pasos
+C 0x8E3A fuera la vuelta que quedaba pendiente
+C 0x8E3C un avion menos
+L 0x8E3F se_sale_del_mapa
+C 0x8E3F los tres volumenes, a cero
+C 0x8E42 ruido choque
+C 0x8E45 pone los catorce registros del PSG, del 13 al 0
+C 0x8E48 espera 4.095 pasos
+C 0x8E4B letras out of range
+C 0x8E51 doce letras
+C 0x8E57 espera 4.095 pasos
+C 0x8E5A fuera la vuelta que quedaba pendiente
+C 0x8E5C un avion menos
+L 0x8E5F espera_corta espera 4.095 pasos
+L 0x8E62 espera_corta_2
+B 0x8E74 ===== EL MAPA PEQUENO =====
+L 0x8E74 punto_en_el_mapa_pequeno el punto blanco del mapa y el de la altitud
+C 0x8E74 la linea del avion en el mapa
+C 0x8E77 de caracteres del mapa a puntos del mapa pequeno
+C 0x8E7A la linea en el mapa pequeno
+C 0x8E7D la columna del avion en el mapa
+C 0x8E80 de caracteres del mapa a puntos del mapa pequeno
+C 0x8E83 la columna en el mapa pequeno
+C 0x8E86 la altitud, entre seis
+C 0x8E89 la altitud
+C 0x8E92 la altitud en el medidor
+L 0x8E98 por_ocho_entre_nueve de caracteres del mapa a puntos del mapa pequeno
+C 0x8E99 por ocho
+C 0x8E9C multiplica H por E
+C 0x8E9F entre nueve
+L 0x8EA2 divide_y_redondea
+C 0x8EA2 divide HL entre E
+L 0x8EA7 pone_los_dos_puntos
+C 0x8EA7 la linea en el mapa pequeno
+C 0x8EAB desde la linea 24
+C 0x8EB4 la columna en el mapa pequeno
+C 0x8EB8 desde la columna 200
+C 0x8EC9 el dibujo del punto
+C 0x8ED9 blanco
+C 0x8EE9 la altitud en el medidor
+C 0x8EED desde la linea 166, hacia arriba
+L 0x8EF7 borra_los_dibujos borra dibujos y colores de los tres tercios
+L 0x8F00 borra_el_primer_tercio
+L 0x8F14 borra_el_segundo_tercio
+L 0x8F28 borra_el_ultimo_tercio
+L 0x8F3C quita_los_sprites quita todos los sprites
+C 0x8F3F 256 bytes
+L 0x8F41 quita_los_sprites_2
+C 0x8F41 fuera de la pantalla
+L 0x8F4B multiplica multiplica H por E
+C 0x8F4E ocho bits
+L 0x8F50 multiplica_2
+C 0x8F50 por 2
+L 0x8F54 multiplica_3
+L 0x8F57 divide divide HL entre E
+C 0x8F57 ocho bits
+L 0x8F5A divide_2
+L 0x8F62 divide_3
+L 0x8F65 divide_4
+C 0x8F65 un bit mas del cociente
+C 0x8F68 el ultimo
+L 0x8F6E monta_el_mapa monta el mapa entero con bloques de seis por seis
+C 0x8F6E que mapa es; siempre el 0
+C 0x8F72 162 bytes por mapa: esta preparado para mas de uno
+C 0x8F74 multiplica H por E
+C 0x8F7E el mapa, 72 por 78
+C 0x8F81 18 filas
+L 0x8F83 monta_una_fila
+C 0x8F84 de 9 bloques
+L 0x8F86 monta_un_bloque
+C 0x8F88 que bloque va aqui
+C 0x8F8C 36 bytes por bloque
+C 0x8F8E multiplica H por E
+C 0x8F92 bloques
+C 0x8F96 seis lineas
+L 0x8F98 monta_una_linea
+C 0x8F9C 6 bytes
+C 0x8F9E hasta la linea siguiente del mapa
+C 0x8FA8 seis lineas atras
+C 0x8FAE el bloque de al lado
+C 0x8FB8 la fila siguiente
+L 0x8FC4 azar un numero al azar, de 0 a 15
+C 0x8FC7 lee un byte cualquiera de la BIOS
+C 0x8FCA de 0 a 15
+C 0x8FCC el ultimo numero al azar
+B 0x8FD0 ===== EL RELOJ Y LOS PUNTOS =====
+L 0x8FD0 cuenta_el_tiempo suma un segundo cada dos vueltas
+C 0x8FD0 el reloj cuenta una de cada dos vueltas
+C 0x8FD4 el reloj cuenta una de cada dos vueltas
+C 0x8FD7 una de cada dos
+C 0x8FDB el reloj cuenta una de cada dos vueltas
+C 0x8FDE que prueba es: 0 POINT CHECK, 1 LANDING, 2 SHOOTING, 3 FLYING TIME
+C 0x8FE1 en FLYING TIME hay mas reglas
+C 0x8FE3 en FLYING TIME: cuenta hasta que se toca tierra
+C 0x8FE6 los segundos
+C 0x8FEA sesenta
+C 0x8FEE los segundos
+L 0x8FF3 otro_minuto
+C 0x8FF4 los segundos
+C 0x8FF7 los minutos
+C 0x8FFB los minutos
+C 0x8FFE que prueba es: 0 POINT CHECK, 1 LANDING, 2 SHOOTING, 3 FLYING TIME
+C 0x9001 en FLYING TIME no se cae
+C 0x9003 en FLYING TIME: cuenta hasta que se toca tierra
+C 0x9006 los minutos
+C 0x9009 diez minutos: se acabo
+L 0x900E escribe_el_tiempo
+C 0x900E los segundos
+C 0x9017 escribe HL en dos cifras
+C 0x901A los minutos
+C 0x9023 escribe HL en dos cifras
+L 0x9027 reglas_del_tiempo en FLYING TIME: cuenta hasta que se toca tierra
+C 0x9027 ha volado ya en la prueba del tiempo
+C 0x902A aun no ha despegado
+C 0x902D esta volando
+C 0x9030 sigue volando
+C 0x9033 guarda el tiempo y los puntos de la prueba
+C 0x9036 ensena los puntos y pasa a la prueba siguiente
+L 0x9039 reglas_del_tiempo_2
+C 0x9039 los minutos
+C 0x903C ha pasado un minuto
+C 0x9040 los segundos
+C 0x9043 treinta segundos para despegar
+L 0x9046 reglas_del_tiempo_3
+C 0x9046 los minutos
+C 0x9049 diez minutos: el maximo
+C 0x904C guarda el tiempo y los puntos de la prueba
+C 0x9050 ensena los puntos y pasa a la prueba siguiente
+C 0x9053 esta volando
+C 0x9056 sigue volando
+C 0x9059 un avion menos
+L 0x905C ya_ha_volado
+C 0x905C ha volado ya en la prueba del tiempo
+C 0x9060 ha volado ya en la prueba del tiempo
+L 0x9064 escribe_dos_cifras escribe HL en dos cifras
+L 0x9067 escribe_tres_cifras escribe HL en tres cifras
+L 0x906A escribe_cuatro_cifras escribe HL en cuatro cifras
+C 0x906B los millares
+L 0x9071 desde_las_centenas
+C 0x9071 las centenas
+L 0x9077 desde_las_decenas
+C 0x9077 las decenas
+C 0x907D las unidades
+C 0x9084 con que cifras se escribe: 0, las del panel; 1, las negras
+L 0x9089 escribe_una_cifra
+L 0x908B escribe_una_cifra_2
+C 0x9095 las del panel
+C 0x9097 con que cifras se escribe: 0, las del panel; 1, las negras
+C 0x909A las de la pantalla de puntos
+C 0x909D las negras
+L 0x909F escribe_una_cifra_3
+L 0x90A7 apunta_los_puntos guarda el tiempo y los puntos de la prueba
+C 0x90A7 los minutos
+C 0x90AB los segundos
+C 0x90AF que prueba es: 0 POINT CHECK, 1 LANDING, 2 SHOOTING, 3 FLYING TIME
+C 0x90B2 dos bytes por prueba
+C 0x90B4 A, en DE
+C 0x90B7 el tiempo de cada prueba, minutos y segundos
+C 0x90BB el tiempo de cada prueba, minutos y segundos
+C 0x90BF sesenta segundos por minuto
+C 0x90C2 multiplica H por E
+C 0x90CB por ocho
+L 0x90CD por_ocho
+C 0x90CD DE por 2
+C 0x90D3 que prueba es: 0 POINT CHECK, 1 LANDING, 2 SHOOTING, 3 FLYING TIME
+C 0x90D6 en FLYING TIME, cuanto mas mejor
+C 0x90DA en las demas, 6.000 menos ocho por segundo
+L 0x90E0 apunta_los_puntos_2
+C 0x90E5 los puntos de cada prueba, dos bytes cada una
+C 0x90E9 los puntos de cada prueba, dos bytes cada una
+L 0x90ED escribe_los_resultados escribe tiempos y puntos en la pantalla de resultados
+C 0x90F1 el tiempo de cada prueba, minutos y segundos
+C 0x90F4 cuatro pruebas
+L 0x90F6 escribe_los_resultados_2
+C 0x90F7 el tiempo de cada prueba, minutos y segundos
+C 0x90FF en negro
+C 0x9101 con que cifras se escribe: 0, las del panel; 1, las negras
+C 0x9104 escribe HL en dos cifras
+C 0x9115 en negro
+C 0x9117 con que cifras se escribe: 0, las del panel; 1, las negras
+C 0x911A escribe HL en dos cifras
+C 0x9120 la prueba siguiente
+C 0x912D los puntos de cada prueba, dos bytes cada una
+C 0x9130 cuatro pruebas
+L 0x9132 escribe_los_resultados_3
+C 0x9133 los puntos de cada prueba, dos bytes cada una
+C 0x913D en negro
+C 0x913F con que cifras se escribe: 0, las del panel; 1, las negras
+C 0x9142 escribe HL en cuatro cifras
+C 0x9147 la prueba siguiente
+B 0x93B1 ===== LOS RELOJES DEL PANEL =====
+L 0x93B1 dibuja_los_relojes dibuja la flecha del viento y la aguja
+C 0x93B1 de donde sopla el viento, de 1 a 8
+C 0x93B6 nueve caracteres por flecha
+C 0x93B8 multiplica H por E
+C 0x93BC flechas del viento
+C 0x93BF el que toca
+C 0x93C3 tres filas
+C 0x93C5 dibuja B filas de tres caracteres
+C 0x93C8 la aguja parpadea entre dos dibujos
+C 0x93CB la aguja tiembla
+C 0x93CF la aguja parpadea entre dos dibujos
+C 0x93D2 aguja 2
+L 0x93D7 dibuja_los_relojes_2
+C 0x93D8 la aguja parpadea entre dos dibujos
+C 0x93DB aguja 1
+L 0x93DE dibuja_la_aguja
+C 0x93DF la aguja del variometro: 1 sube, 2 corriente, 3 en tierra, 4 cae, 5 pica
+C 0x93E4 doce caracteres por aguja
+C 0x93E6 multiplica H por E
+C 0x93EF cuatro filas
+C 0x93F1 dibuja B filas de tres caracteres
+L 0x93F5 dibuja_de_tres_en_tres dibuja B filas de tres caracteres
+C 0x9404 un renglon de la pantalla
+L 0x940E avisos_del_panel DANGER y FUEL
+C 0x940E la luz, apagada
+C 0x9416 esta volando
+C 0x9419 en tierra no avisa
+C 0x941C la altitud
+C 0x941F por debajo de 21 de altitud
+C 0x9423 el combustible
+C 0x9426 o con menos de 700 de combustible
+L 0x942E sin_avisos
+C 0x9431 letras en blanco
+L 0x943B hay_aviso
+C 0x943B el combustible
+C 0x943F aun queda algo
+C 0x9442 letras fuel
+L 0x944E parpadea_el_aviso
+C 0x944E cada cuanto cambia el aviso
+C 0x9452 cada cuanto cambia el aviso
+C 0x9455 una de cada tres vueltas
+C 0x9457 una de cada tres vueltas
+C 0x9459 cada cuanto cambia el aviso
+C 0x945C la luz, encendida
+C 0x9464 el combustible
+C 0x9468 ya no queda nada
+C 0x946A letras danger
+B 0x9546 ===== EL SONIDO =====
+L 0x9546 prepara_el_sonido prepara el PSG y el gancho de la interrupcion
+C 0x954C por donde va cada voz
+C 0x954F por donde va cada voz
+C 0x9555 por donde va cada voz
+C 0x9556 256 bytes
+C 0x955F un JP en FD9Fh
+C 0x9563 la direccion, byte bajo
+C 0x9566 la direccion, byte alto
+C 0x9569 que voces suenan
+C 0x956E los puertos no se tocan
+C 0x9570 tono en las tres, sin ruido
+C 0x9575 escribe un registro del sonido y guarda copia
+C 0x957A los tres volumenes, a cero
+C 0x957C escribe un registro del sonido y guarda copia
+C 0x9580 escribe un registro del sonido y guarda copia
+C 0x9584 escribe un registro del sonido y guarda copia
+L 0x9589 pone_voces pone musica en las voces del numero A
+C 0x9590 que voces suenan
+C 0x9596 lo guarda en los de repuesto
+C 0x9598 que voces suenan
+C 0x959C una cuarta, de ruido, que nadie usa
+C 0x95A1 las tres voces
+L 0x95A6 pone_voces_2
+C 0x95AC el ruido, fuera
+C 0x95AE que voces suenan, y cual lleva ruido
+C 0x95B3 cuatro voces posibles
+C 0x95B5 por donde va cada voz
+L 0x95B9 pone_voces_3
+C 0x95BA esta toca
+C 0x95C5 y lo recupera
+C 0x95C6 que voces suenan
+L 0x95CB pone_voces_4
+C 0x95CB todo sin ruido
+L 0x95CF prepara_una_voz
+C 0x95CF donde esta la voz, byte bajo
+C 0x95D2 donde esta la voz, byte alto
+C 0x95D9 la cuarta no tiene registros
+C 0x95EC volumen medio
+L 0x95F1 prepara_una_voz_2
+C 0x95F4 las repeticiones se apuntan detras
+C 0x95F8 las repeticiones abiertas, byte bajo
+C 0x95FB las repeticiones abiertas, byte alto
+C 0x95FE lee la primera nota enseguida
+C 0x9602 sin subir ni bajar
+C 0x9606 sesenta cuadros por nota
+C 0x960A la forma de la envolvente
+C 0x960F la cuarta
+C 0x9612 la duracion, sin dividir
+L 0x9617 calla_voces calla las voces del numero A
+C 0x9618 las cuatro
+C 0x961B todas menos esas
+C 0x961C que voces suenan
+C 0x961F que voces suenan
+C 0x9620 que voces suenan
+C 0x9622 la cuarta
+C 0x9628 volumen cero
+C 0x962A la voz A
+C 0x962C escribe un registro del sonido y guarda copia
+C 0x9630 la voz B
+C 0x9632 escribe un registro del sonido y guarda copia
+C 0x9636 la voz C
+C 0x9638 escribe un registro del sonido y guarda copia
+L 0x963D calla_la_cuarta
+C 0x9642 sin ruido
+C 0x9647 escribe un registro del sonido y guarda copia
+L 0x964C voces_que_suenan que voces siguen sonando
+C 0x964C que voces suenan
+L 0x9650 interrupcion_del_sonido
+C 0x9655 la voz A
+C 0x9657 por donde va cada voz
+C 0x965B avanza una voz
+C 0x9661 la voz B
+C 0x9663 por donde va cada voz
+C 0x9667 avanza una voz
+C 0x966D la voz C
+C 0x966F por donde va cada voz
+C 0x9673 avanza una voz
+L 0x9679 atiende_una_voz avanza una voz
+C 0x9679 que voces suenan
+C 0x967C esta callada
+C 0x967E la nota no ha acabado
+C 0x9682 lo que le queda a la nota
+L 0x9685 lee_la_partitura
+C 0x9685 por donde va la partitura, byte bajo
+C 0x9688 por donde va la partitura, byte alto
+C 0x968E el byte de la partitura
+C 0x9691 hasta 5Fh, una nota
+C 0x9696 de 60h a 6Fh, el volumen
+C 0x969B de 70h a 7Fh, la forma de la envolvente; 80h, silencio
+C 0x96A3 lo que dura cada nota
+C 0x96A8 83h, subir o bajar; 84h, el periodo de la envolvente
+C 0x96B0 partir la duracion
+C 0x96B5 8Bh, empieza una repeticion; 8Ch, acaba
+L 0x96C0 orden_siguiente
+L 0x96C2 orden_siguiente_2
+C 0x96C5 por donde va la partitura, byte bajo
+C 0x96C8 por donde va la partitura, byte alto
+L 0x96CE acaba_la_voz
+C 0x96D1 escribe un registro del sonido y guarda copia
+C 0x96D5 la cuarta
+L 0x96D9 acaba_la_voz_2
+C 0x96DA que voces suenan
+C 0x96DD que voces suenan
+C 0x96DE que voces suenan
+L 0x96E0 acaba_la_cuarta
+C 0x96E5 sin ruido
+C 0x96EA escribe un registro del sonido y guarda copia
+L 0x96F0 toca_una_nota
+C 0x96F0 subida o bajada
+C 0x96F3 de la nota al tono, con doce por octava
+C 0x96F8 escribe un registro del sonido y guarda copia
+C 0x96FD escribe un registro del sonido y guarda copia
+L 0x9700 lo_que_dura_la_nota
+C 0x9700 lo que dura cada nota
+C 0x9703 en cuantas partes se divide
+L 0x9706 parte_la_duracion
+C 0x9709 la mitad
+L 0x970D nota_puesta
+C 0x970D lo que le queda a la nota
+C 0x9710 la forma de la envolvente
+C 0x9713 la envolvente empieza de nuevo
+C 0x9715 escribe un registro del sonido y guarda copia
+C 0x971D por donde va la partitura, byte bajo
+C 0x9720 por donde va la partitura, byte alto
+L 0x9724 silencio
+C 0x9725 la cuarta
+C 0x972A tono cero
+C 0x972D escribe un registro del sonido y guarda copia
+C 0x9731 escribe un registro del sonido y guarda copia
+L 0x9737 pone_el_volumen
+C 0x9737 de 0 a 15, mas 160 que no cuentan
+C 0x973B escribe un registro del sonido y guarda copia
+L 0x9741 pone_la_duracion
+C 0x9743 el byte de la partitura
+C 0x9746 lo que dura cada nota
+L 0x974C pone_la_subida
+C 0x974E el byte de la partitura
+C 0x9751 cuanto sube o baja
+L 0x9757 pone_el_periodo
+C 0x9759 el byte de la partitura
+C 0x975C el periodo de la envolvente
+C 0x975E escribe un registro del sonido y guarda copia
+C 0x9763 el byte de la partitura
+C 0x9767 escribe un registro del sonido y guarda copia
+L 0x976D pone_la_forma
+C 0x976D de 0 a 15, mas 160 que no cuentan
+C 0x976F la forma de la envolvente
+C 0x9775 escribe un registro del sonido y guarda copia
+C 0x9778 el volumen lo lleva la envolvente
+C 0x977B escribe un registro del sonido y guarda copia
+L 0x9781 pone_la_particion
+C 0x9783 el byte de la partitura
+C 0x9786 en cuantas partes se divide
+L 0x978C empieza_a_repetir
+C 0x978F el byte de la partitura
+C 0x9792 un cero: para siempre
+C 0x9796 FFh
+L 0x9797 empieza_a_repetir_2
+C 0x9797 las repeticiones abiertas, byte bajo
+C 0x979A las repeticiones abiertas, byte alto
+C 0x97A8 las repeticiones abiertas, byte bajo
+C 0x97AB las repeticiones abiertas, byte alto
+L 0x97B2 acaba_de_repetir
+C 0x97B2 las repeticiones abiertas, byte bajo
+C 0x97B5 las repeticiones abiertas, byte alto
+C 0x97B9 ya no quedan vueltas
+C 0x97BD para siempre
+L 0x97C3 otra_vuelta
+C 0x97C3 una vuelta menos
+C 0x97C8 y vuelve al principio de la repeticion
+L 0x97CF no_repite_mas
+C 0x97D2 las repeticiones abiertas, byte bajo
+C 0x97D5 las repeticiones abiertas, byte alto
+L 0x97DB que_tono de la nota al tono, con doce por octava
+C 0x97DC doce notas
+L 0x97DF que_octava
+L 0x97E7 que_nota
+C 0x97E7 notas
+C 0x97EA dos bytes por nota
+C 0x97F2 el tono de la octava mas grave
+C 0x97F7 lo que se vaya perdiendo
+L 0x97F9 sube_de_octava
+C 0x97FC cada octava, la mitad de periodo
+C 0x9802 otra octava
+L 0x9805 redondea
+C 0x9805 lo que se ha perdido al dividir
+L 0x980A tono_listo
+L 0x980C pone_el_mezclador enciende y apaga voces en el mezclador; no la llama nadie
+C 0x980C lo guarda en los de repuesto
+C 0x980D que voces suenan ahora
+C 0x9812 las que se encienden
+C 0x9814 otra vez el mezclador
+C 0x9816 escribe un registro del sonido y guarda copia
+C 0x9819 y lo recupera
+C 0x981A y lo recupera
+C 0x981C y las que se apagan
+C 0x981E el mezclador, leido de la copia
+C 0x9827 escribe un registro del sonido y guarda copia
+C 0x982A y lo recupera
+L 0x9844 escribe_en_el_psg escribe un registro del sonido y guarda copia
+C 0x9854 copia de los registros del sonido
+C 0x9857 el de ese
+C 0x9858 copia de los registros del sonido
+L 0x985C lee_la_copia_del_psg
+C 0x9861 copia de los registros del sonido
+C 0x9864 el de ese
+C 0x9865 copia de los registros del sonido
+B 0x9869 ===== RUIDOS SUELTOS =====
+L 0x9869 toca_un_ruido pone los catorce registros del PSG, del 13 al 0
+C 0x9869 del 13
+L 0x986B toca_un_ruido_2
+C 0x9877 el mezclador va aparte
+C 0x987B pone las voces y respeta los dos puertos
+C 0x987E y del 6 al 0
+L 0x9880 toca_un_ruido_3
+C 0x9881 el registro
+C 0x9882 lo que lleva
+L 0x988E pone_el_mezclador_sin_tocar_los_puertos pone las voces y respeta los dos puertos
+C 0x988F las seis voces
+C 0x9895 el mezclador
+C 0x989A los dos puertos
+C 0x98A1 que voces suenan, y cual lleva ruido
+L 0x98AC silencio_total los tres volumenes, a cero
+C 0x98AC la voz A
+C 0x98B3 la voz B
+C 0x98BA la voz C
+L 0x98F9 corrientes_que_suben sobre el terreno alto el aire sube
+C 0x98F9 la linea del avion en el mapa
+C 0x98FD la columna del avion en el mapa
+C 0x9901 el caracter del mapa en la linea D, columna E
+C 0x9904 0, llano; 1, bosque; 2, ladera del volcan; 3, su cima
+C 0x9908 un numero al azar, de 0 a 15
+C 0x990B del 0 al 3
+C 0x9911 terreno llano
+C 0x9913 cuanto mas suerte...
+C 0x9916 sobre el bosque, solo una de cada tres
+C 0x9919 cuenta de tres, sobre el bosque
+C 0x991D cuenta de tres, sobre el bosque
+C 0x9920 de esas veces
+C 0x9924 cuenta de tres, sobre el bosque
+L 0x9927 sube_con_la_corriente
+C 0x9927 la aguja
+C 0x9929 la aguja del variometro: 1 sube, 2 corriente, 3 en tierra, 4 cae, 5 pica
+C 0x992C la altitud
+C 0x992F el techo
+C 0x9932 tres mas de altitud
+C 0x9934 la altitud
+B 0x9938 ===== LAS PRUEBAS =====
+L 0x9938 prueba_de_las_bombas
+C 0x9938 cae cinco de altitud y avanza un caracter por vuelta
+C 0x993B los blancos alcanzados
+C 0x993F cinco blancos
+C 0x9942 escribe cuantos faltan
+C 0x9945 la bomba: FFh, cayendo; otra cosa, la explosion
+C 0x9948 todavia dura la explosion
+C 0x994B la bomba ha dado en el blanco
+C 0x994E no ha dado
+C 0x9953 la bomba ha dado en el blanco
+C 0x9956 los blancos alcanzados
+C 0x995A los blancos alcanzados
+C 0x995E los que faltan
+C 0x9961 ya no queda ninguno: prueba superada
+C 0x9963 guarda el tiempo y los puntos de la prueba
+C 0x9966 ensena los puntos y pasa a la prueba siguiente
+L 0x996A dibuja_la_bomba
+C 0x996A la linea de la bomba
+C 0x996E la linea del mapa arriba de la pantalla
+C 0x9971 fuera de la pantalla, por arriba
+C 0x9975 dieciseis lineas
+C 0x9977 por abajo
+C 0x997B la columna de la bomba
+C 0x997F la columna del mapa a la izquierda de la pantalla
+C 0x9982 por la izquierda
+C 0x9986 24 columnas
+C 0x9988 por la derecha
+C 0x998C la linea del mapa arriba de la pantalla
+C 0x9990 la linea de la bomba
+C 0x9994 por ocho: de caracteres a puntos
+C 0x99A0 la columna del mapa a la izquierda de la pantalla
+C 0x99A4 la columna de la bomba
+C 0x99A8 por ocho: de caracteres a puntos
+C 0x99B7 la bomba: FFh, cayendo; otra cosa, la explosion
+C 0x99BA cayendo
+C 0x99BE la bomba ha dado en el blanco
+C 0x99C1 ha dado en el blanco
+C 0x99C4 la explosion, en blanco
+L 0x99C8 bomba_negra
+C 0x99C8 cayendo, en negro
+L 0x99CA pone_la_bomba
+C 0x99CD el dibujo de la bomba
+L 0x99D6 quita_la_bomba
+C 0x99D6 fuera de la pantalla
+L 0x99DF lo_propio_de_cada_prueba lo propio de cada prueba
+C 0x99DF que prueba es: 0 POINT CHECK, 1 LANDING, 2 SHOOTING, 3 FLYING TIME
+C 0x99E2 los puntos de control, o los aeropuertos
+C 0x99EA las bombas
+L 0x99F0 que_hay_en_el_mapa el caracter del mapa en la linea D, columna E
+C 0x99F2 54 por linea
+C 0x99F4 multiplica H por E
+C 0x99F8 el mapa, 72 por 78
+C 0x9A00 el mapa, 54 por 108 caracteres
+L 0x9A02 que_altura_tiene 0, llano; 1, bosque; 2, ladera del volcan; 3, su cima
+C 0x9A02 terreno alto
+C 0x9A05 treinta caracteres
+C 0x9A09 mira si esta en la lista
+C 0x9A0D no es ninguno de ellos
+C 0x9A12 de diez en diez
+C 0x9A14 divide HL entre E
+L 0x9A38 cambia_el_mapa pone un caracter en el mapa
+C 0x9A38 una linea antes de C000h
+C 0x9A3B 54 por linea
+L 0x9A3F cambia_el_mapa_2
+L 0x9A45 prueba_de_los_puntos
+C 0x9A45 los puntos de control que faltan
+C 0x9A48 ya estan los cinco: a la gasolinera
+C 0x9A4C los puntos de control pasados
+C 0x9A50 cinco
+C 0x9A53 los puntos de control que faltan
+C 0x9A56 escribe cuantos faltan
+C 0x9A59 por donde hay que cruzar el punto de control
+C 0x9A5D 0 y 1, con la linea al este; 2 y 3, al oeste
+C 0x9A61 el dibujo de este lado
+C 0x9A63 el dibujo del punto de control
+C 0x9A67 el color dice en que sentido
+L 0x9A6D punto_de_este_lado
+C 0x9A6D el otro dibujo
+C 0x9A6F el dibujo del punto de control
+C 0x9A73 el color dice en que sentido
+L 0x9A77 punto_magenta
+C 0x9A77 magenta
+C 0x9A79 el color del punto de control
+L 0x9A7E punto_gris
+C 0x9A7E gris
+C 0x9A80 el color del punto de control
+L 0x9A83 mira_si_lo_cruza
+C 0x9A83 dibuja el punto de control, si se ve
+C 0x9A86 la linea del avion en el mapa
+C 0x9A8A la columna del avion en el mapa
+C 0x9A8E la linea del punto de control
+C 0x9A91 no esta en su linea
+C 0x9A93 la columna del punto de control
+C 0x9A97 por donde hay que cruzar el punto de control
+C 0x9A9B de que lado es
+C 0x9AA0 cuatro columnas de ancho
+C 0x9AA2 demasiado a la derecha
+C 0x9AA5 justo encima del poste: se pierde
+C 0x9AAA por donde hay que cruzar
+L 0x9AAF mira_si_lo_cruza_2
+C 0x9AB0 cinco columnas de ancho
+C 0x9AB2 demasiado a la izquierda
+C 0x9AB5 justo encima del poste: se pierde
+C 0x9ABB por donde hay que cruzar
+L 0x9AC1 hay_que_ir_al_norte
+C 0x9AC1 hacia donde vuela: 1 norte, 3 este, 5 sur, 7 oeste
+C 0x9AC4 norte
+L 0x9AC9 hay_que_ir_al_sur
+C 0x9AC9 hacia donde vuela: 1 norte, 3 este, 5 sur, 7 oeste
+C 0x9ACC sur
+L 0x9AD1 punto_pasado
+C 0x9AD1 toca la musiquilla del punto
+C 0x9AD4 los puntos de control pasados
+C 0x9AD8 los puntos de control pasados
+L 0x9ADB punto_siguiente
+C 0x9ADE cual de los nueve sitios toca
+C 0x9AE2 cual de los nueve sitios toca
+C 0x9AE5 nueve sitios
+C 0x9AE9 y otra vez el primero
+C 0x9AEB cual de los nueve sitios toca
+L 0x9AEE punto_siguiente_2
+C 0x9AF4 sitios de los puntos
+C 0x9AF7 el que toca
+C 0x9AF9 la columna del punto de control
+C 0x9AFE la linea del punto de control
+C 0x9B01 un numero al azar, de 0 a 15
+C 0x9B04 del 0 al 3
+C 0x9B08 por donde hay que cruzar el punto de control
+L 0x9B0C dibuja_el_punto dibuja el punto de control, si se ve
+C 0x9B0C los puntos de control que faltan
+C 0x9B0F no queda ninguno
+C 0x9B12 la linea del punto de control
+C 0x9B16 la linea del mapa arriba de la pantalla
+C 0x9B19 por arriba
+C 0x9B1D dieciseis lineas
+C 0x9B1F por abajo
+C 0x9B23 la columna del punto de control
+C 0x9B27 la columna del mapa a la izquierda de la pantalla
+C 0x9B2A por la izquierda
+C 0x9B2E 24 columnas
+C 0x9B30 por la derecha
+C 0x9B34 la linea del mapa arriba de la pantalla
+C 0x9B38 la linea del punto de control
+C 0x9B3C por ocho: de caracteres a puntos
+C 0x9B48 la columna del mapa a la izquierda de la pantalla
+C 0x9B4C la columna del punto de control
+C 0x9B50 por ocho: de caracteres a puntos
+C 0x9B5C el dibujo del punto de control
+C 0x9B65 el color del punto de control
+L 0x9B6F quita_el_punto
+C 0x9B6F fuera de la pantalla
+L 0x9B78 toca_la_del_punto toca la musiquilla del punto
+C 0x9B78 las tres voces
+C 0x9B7A calla las voces del numero A
+C 0x9B86 la musica de la voz A
+C 0x9B89 la musica de la voz B
+C 0x9B8D la musica de la voz C
+C 0x9B91 la musica de la voz A
+C 0x9B94 la musica de la voz B
+C 0x9B97 la musica de la voz C
+C 0x9B9A las tres voces
+C 0x9B9C pone musica en las voces del numero A
+L 0x9BB2 prueba_de_los_aeropuertos
+C 0x9BB2 los aeropuertos que faltan
+C 0x9BB5 ya estan puestas las letras
+C 0x9BB8 cuatro
+C 0x9BBA los aeropuertos que faltan
+C 0x9BBD las cuatro letras
+C 0x9BBF letras de los aeropuertos
+L 0x9BC2 pone_las_letras
+C 0x9BC3 la linea
+C 0x9BC5 la columna
+C 0x9BC7 y la letra
+C 0x9BCA pone un caracter en el mapa
+L 0x9BD1 prueba_de_los_aeropuertos_2
+C 0x9BD1 los aeropuertos que faltan
+C 0x9BD5 escribe cuantos faltan
+C 0x9BDA en orden: A, B, C y D
+C 0x9BE2 orden de los aeropuertos
+C 0x9BE5 el que toca
+C 0x9BE9 esta volando
+C 0x9BEC volando no cuenta
+C 0x9BEE la linea del avion en el mapa
+C 0x9BF1 no es su linea
+C 0x9BF4 la columna del avion en el mapa
+C 0x9BF7 ni su columna
+L 0x9BFC no_es_este
+C 0x9BFD esta en el aeropuerto que tocaba
+L 0x9C01 aeropuerto_alcanzado
+C 0x9C03 esta en el aeropuerto que tocaba
+C 0x9C06 toca la musiquilla del punto
+C 0x9C09 los aeropuertos que faltan
+C 0x9C0D los aeropuertos que faltan
+C 0x9C10 aun quedan
+C 0x9C12 guarda el tiempo y los puntos de la prueba
+C 0x9C15 ensena los puntos y pasa a la prueba siguiente
